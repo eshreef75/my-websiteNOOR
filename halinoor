@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقعي الشخصي الاحترافي</title>
+    
+    <!-- خطوط جوجل: Cairo للعناوين و Almarai للنصوص -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        /* إعدادات الألوان والمتغيرات */
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --accent: #38bdf8;
+        }
+
+        /* تنسيقات عامة */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Almarai', sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Cairo', sans-serif; }
+
+        /* الترويسة - Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); border-right: 4px solid var(--primary); padding-right: 10px; }
+
+        nav ul { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: bold; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* قسم حلا - Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; color: var(--dark); }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.2rem; max-width: 600px; color: var(--secondary); }
+
+        /* الأزرار */
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .btn-primary { background: var(--primary); color: white; border: none; }
+        .btn-primary:hover { background: var(--dark); transform: translateY(-3px); }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* الأقسام العامة */
+        .section { padding: 80px 10%; text-align: center; }
+        .section-title { font-size: 2.2rem; margin-bottom: 40px; position: relative; display: inline-block; }
+        .section-title::after { content: ''; width: 50%; height: 4px; background: var(--accent); position: absolute; bottom: -10px; right: 25%; }
+
+        /* شبكة الخدمات والأعمال */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            border-bottom: 5px solid transparent;
+        }
+        .card:hover { transform: translateY(-10px); border-bottom-color: var(--primary); }
+        .card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; display: block; }
+
+        /* قسم المهارات */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .skill-tag {
+            background: #fff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* التذييل - Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        /* لضمان العمل على الهواتف */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav ul { display: none; } /* لإخفاء القائمة في الجوال لتبسيط الكود */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الترويسة -->
+    <header>
+        <div class="logo">المبرمجه حلا </div>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">خدماتي</a></li>
+                <li><a href="#portfolio">أعمالي</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- قسم الترحيب -->
+    <section class="hero" id="home">
+        <h1>مرحباً، أنا <span>{حلا}</span></h1>
+        <p>أنا هنا لأحول الأفكار الخيالية إلى واقع رقمي ملموس. مرحباً بك في عالمي الخاص.</p>
+        <div>
+            <a href="#portfolio" class="btn btn-primary">رؤية مشاريعي</a>
+            <a href="#contact" class="btn btn-outline">لنتحدث قليلاً</a>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="section">
+        <h2 class="section-title">ماذا أفعل؟</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>تصميم الواجهات</h3>
+                <p>أرسم واجهات جميلة، بسيطة، وسهلة الاستخدام لكل الناس.</p>
+            </div>
+            <div class="card">
+                <h3>برمجة المواقع</h3>
+                <p>أكتب الأكواد التي تجعل المواقع تعمل بسرعة وبدون مشاكل.</p>
+            </div>
+            <div class="card">
+                <h3>صناعة المحتوى</h3>
+                <p>أساعدك في كتابة قصتك ونشرها للعالم بأفضل صورة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات -->
+    <section class="section" style="background: #f1f5f9;">
+        <h2 class="section-title"> أدواتي المفضلة</h2>
+        <div class="skills-container">
+            <div class="skill-tag">HTML5</div>
+            <div class="skill-tag">CSS3</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">Figma</div>
+            <div class="skill-tag">الدكاء الاصطناعي </div>
+            <div class="skill-tag">حل المشكلات</div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact" class="section">
+        <h2 class="section-title">تواصل معي</h2>
+        <p>هل أعجبك ما رأيت؟ أنا بانتظار رسالتك لنبدأ العمل معاً.</p>
+        <p style="font-size: 1.5rem; color: var(--primary); font-weight: bold;">yourname@email.com</p>
+        <div style="margin-top: 30px;">
+            <a href="#" class="btn btn-primary">تابعني على لينكد إن</a>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <p>صُنع بكل فخر بواسطة [حلا | © 2026</p>
+        <p style="font-size: 0.8rem; color: #64748b;">هذا هو أول مشروع ويب احترافي لي!</p>
+    </footer>
+
+</body>
+</html>
